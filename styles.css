@@ -180,3 +180,19 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
   .brand { font-size: 34px; }
   .hero { border-radius: 0 0 32px 32px; }
 }
+
+/* lightbox */
+.strip img { cursor: zoom-in; }
+html.v-open, html.v-open body { overflow: hidden; }
+.viewer { position: fixed; inset: 0; z-index: 1000; background: #0a0a0f; direction: ltr; display: flex; flex-direction: column; }
+.viewer[hidden] { display: none; }
+.v-bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #fff; direction: rtl; }
+.v-title { flex: 1; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-count { font-size: 14px; opacity: .85; direction: ltr; }
+.v-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+.v-track { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; }
+.v-track::-webkit-scrollbar { display: none; }
+.v-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 0 6px 16px; box-sizing: border-box; }
+.v-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.v-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 56px; border: 0; border-radius: 10px; background: rgba(255,255,255,.18); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
+.v-prev { left: 6px; } .v-next { right: 6px; }
