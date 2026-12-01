@@ -26,20 +26,27 @@
 
   function itemRow(p, num) {
     var row = el('div', 'item');
-    row.appendChild(el('span', 'num', String(num)));
-    if (p.img) {
-      var img = document.createElement('img');
-      img.src = p.img;
-      img.alt = p.name;
-      img.loading = 'lazy';
-      img.width = 64; img.height = 64;
-      row.appendChild(img);
-    }
+    var top = el('div', 'item-top');
+    top.appendChild(el('span', 'num', String(num)));
     var meta = el('div', 'meta');
     meta.appendChild(el('div', 'name', p.name));
     meta.appendChild(el('div', 'code', 'كود ' + p.code));
-    row.appendChild(meta);
-    row.appendChild(el('span', 'price', p.price + ' جنيه'));
+    top.appendChild(meta);
+    top.appendChild(el('span', 'price', p.price + ' جنيه'));
+    row.appendChild(top);
+    if (p.imgs && p.imgs.length) {
+      var strip = el('div', 'strip');
+      p.imgs.forEach(function (n, i) {
+        var img = document.createElement('img');
+        img.src = n;
+        img.alt = p.name + ' - صورة ' + (i + 1);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 140; img.height = 175;
+        strip.appendChild(img);
+      });
+      row.appendChild(strip);
+    }
     return row;
   }
 
