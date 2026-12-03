@@ -13,11 +13,11 @@
   function ctaBand() {
     var band = el('div', 'cta-band');
     band.appendChild(el('div', 'cta-title', 'اطلب دلوقتي'));
-    band.appendChild(el('div', 'cta-line', 'الدفع كاش عند الاستلام · يوجد شحن لجميع المحافظات · التوصيل من 3 لـ 5 أيام'));
+    band.appendChild(el('div', 'cta-line', 'الدفع كاش عند الاستلام · شحن لجميع المحافظات'));
     var actions = el('div', 'hero-actions');
     var a1 = el('a', 'btn btn-primary', 'فورم الطلب');
     a1.href = FORM; a1.target = '_blank'; a1.rel = 'noopener';
-    var a2 = el('a', 'btn btn-wa', 'واتساب');
+    var a2 = el('a', 'btn btn-wa', 'واتساب: 01134749496');
     a2.href = WA; a2.target = '_blank'; a2.rel = 'noopener';
     actions.appendChild(a1); actions.appendChild(a2);
     band.appendChild(actions);
@@ -34,9 +34,28 @@
     top.appendChild(meta);
     top.appendChild(el('span', 'price', p.price + ' جنيه'));
     row.appendChild(top);
+    if (p.mat && p.mat.length) row.appendChild(el('div', 'det', '🧵 الخامة: ' + p.mat.join('، ')));
+    if (p.sizes) row.appendChild(el('div', 'det', '📏 المقاسات المتاحة: ' + p.sizes));
+    if (p.colors && p.colors.length) row.appendChild(el('div', 'det', '🎨 الألوان: ' + p.colors.join('، ')));
     if (p.imgs && p.imgs.length) {
+      var grid = el('div', 'grid2');
+      p.imgs.slice(0, 2).forEach(function (n, i) {
+        var img = document.createElement('img');
+        img.src = n;
+        img.alt = p.name + ' - صورة ' + (i + 1);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.setAttribute('data-i', i);
+        grid.appendChild(img);
+      });
+      grid.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (t && t.tagName === 'IMG') openViewer(p, parseInt(t.getAttribute('data-i'), 10) || 0);
+      });
+      row.appendChild(grid);
       var strip = el('div', 'strip');
-      p.imgs.forEach(function (n, i) {
+      p.imgs.slice(2).forEach(function (n, i2) {
+        var i = i2 + 2;
         var img = document.createElement('img');
         img.src = n;
         img.alt = p.name + ' - صورة ' + (i + 1);
